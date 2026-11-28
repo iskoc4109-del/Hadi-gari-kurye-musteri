@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Hadi Gari Kurye</title>
+
+    <!-- PWA & iOS Tam Ekran (Tarayıcı Çubuksuz) Meta Etiketleri -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Hadi Gari">
+    <meta name="application-name" content="Hadi Gari">
+    <meta name="theme-color" content="#00B5A0">
+
+    <!-- Özel Vektörel hg Logosu: Favicon & iOS Ana Ekran İkonu -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3Cpath id='c' d='M 28,136 A 76,76 0 0,0 172,136' fill='none'/%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='98' fill='%23FFFFFF'/%3E%3Ctext x='95' y='122' font-family='Arial,sans-serif' font-weight='800' font-size='94' fill='%23000000' letter-spacing='-4'%3Eg%3C/text%3E%3Ctext x='43' y='118' font-family='Arial,sans-serif' font-weight='800' font-size='96' fill='%2300B5A0' stroke='%23FFFFFF' stroke-width='6.5' stroke-linejoin='round' paint-order='stroke'%3Eh%3C/text%3E%3Ctext font-family='Arial,sans-serif' font-weight='800' font-size='25'%3E%3CtextPath href='%23c' startOffset='50%25' text-anchor='middle'%3E%3Ctspan fill='%23000000'%3Ehadi %3C/tspan%3E%3Ctspan fill='%2300B5A0'%3Egari%3C/tspan%3E%3C/textPath%3E%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23FFFFFF'/%3E%3Cdefs%3E%3Cpath id='c' d='M 28,136 A 76,76 0 0,0 172,136' fill='none'/%3E%3C/defs%3E%3Ctext x='95' y='122' font-family='Arial,sans-serif' font-weight='800' font-size='94' fill='%23000000' letter-spacing='-4'%3Eg%3C/text%3E%3Ctext x='43' y='118' font-family='Arial,sans-serif' font-weight='800' font-size='96' fill='%2300B5A0' stroke='%23FFFFFF' stroke-width='6.5' stroke-linejoin='round' paint-order='stroke'%3Eh%3C/text%3E%3Ctext font-family='Arial,sans-serif' font-weight='800' font-size='25'%3E%3CtextPath href='%23c' startOffset='50%25' text-anchor='middle'%3E%3Ctspan fill='%23000000'%3Ehadi %3C/tspan%3E%3Ctspan fill='%2300B5A0'%3Egari%3C/tspan%3E%3C/textPath%3E%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        hg: {
+                            teal: '#00B5A0',
+                            tealDark: '#009684',
+                            tint: '#E6F8F5',
+                            black: '#000000',
+                            charcoal: '#111111',
+                            surface: '#F7F9F9',
+                            border: '#E2E8F0'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F9F9;
+            color: #000000;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        /* iOS çentik / güvenli alan uyumu */
+        .safe-top {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .safe-bottom {
+            padding-bottom: max(env(safe-area-inset-bottom, 0px), 1.5rem);
+        }
+        @keyframes slideInDown {
+            from { transform: translate(-50%, -24px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideInDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes pulseTeal {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 181, 160, 0.55); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 181, 160, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 181, 160, 0); }
+        }
+        .pulse-teal {
+            animation: pulseTeal 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-[#F7F9F9] text-black min-h-screen flex flex-col antialiased selection:bg-[#E6F8F5] selection:text-[#009684]">
+
+    <!-- Dinamik PWA Manifest Enjeksiyonu (Android Tam Ekran Kurulumu İçin) -->
+    <script>
+        (function injectPwaManifest() {
+            try {
+                const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23FFFFFF'/%3E%3Cdefs%3E%3Cpath id='c' d='M 28,136 A 76,76 0 0,0 172,136' fill='none'/%3E%3C/defs%3E%3Ctext x='95' y='122' font-family='Arial,sans-serif' font-weight='800' font-size='94' fill='%23000000' letter-spacing='-4'%3Eg%3C/text%3E%3Ctext x='43' y='118' font-family='Arial,sans-serif' font-weight='800' font-size='96' fill='%2300B5A0' stroke='%23FFFFFF' stroke-width='6.5' stroke-linejoin='round' paint-order='stroke'%3Eh%3C/text%3E%3Ctext font-family='Arial,sans-serif' font-weight='800' font-size='25'%3E%3CtextPath href='%23c' startOffset='50%25' text-anchor='middle'%3E%3Ctspan fill='%23000000'%3Ehadi %3C/tspan%3E%3Ctspan fill='%2300B5A0'%3Egari%3C/tspan%3E%3C/textPath%3E%3C/text%3E%3C/svg%3E";
+                const manifest = {
+                    name: "Hadi Gari Kurye",
+                    short_name: "Hadi Gari",
+                    description: "İncirliova ve çevre köyler için hızlı kurye çağır uygulaması.",
+                    start_url: ".",
+                    display: "standalone",
+                    background_color: "#F7F9F9",
+                    theme_color: "#00B5A0",
+                    orientation: "portrait",
+                    icons: [
+                        { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                        { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+                const link = document.createElement("link");
+                link.rel = "manifest";
+                link.href = URL.createObjectURL(blob);
+                document.head.appendChild(link);
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Bildirim (Toast) Kapsayıcısı -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md flex flex-col gap-2 pointer-events-none safe-top"></div>
+
+    <!-- Özel Onay Modalı (alert/confirm kullanılmaz) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-[18px] max-w-sm w-full p-6 shadow-2xl border border-[#E2E8F0]">
+            <div class="w-12 h-12 rounded-[14px] bg-[#E6F8F5] text-[#00B5A0] flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zm9.303-1.876c.866 1.5-.217 3.374-1.948 3.374H4.645c-1.73 0-2.813-1.874-1.948-3.374l7.355-12.748c.866-1.5 3.032-1.5 3.898 0l7.353 12.748z"/>
+                </svg>
+            </div>
+            <h3 id="confirm-title" class="text-lg font-extrabold text-black">Emin misiniz?</h3>
+            <p id="confirm-message" class="text-sm text-neutral-600 mt-1.5 leading-relaxed">Bu işlemi onaylıyor musunuz?</p>
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button id="confirm-cancel-btn" type="button" class="py-3.5 px-4 rounded-[12px] font-bold text-sm bg-[#F7F9F9] text-black hover:bg-[#E2E8F0] border border-[#E2E8F0] active:scale-[0.98] transition">
+                    Vazgeç
+                </button>
+                <button id="confirm-ok-btn" type="button" class="py-3.5 px-4 rounded-[12px] font-extrabold text-sm bg-black text-white hover:bg-[#00B5A0] active:scale-[0.98] transition">
+                    Onayla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 1. MÜŞTERİ GİRİŞ / KAYIT EKRANI (0ms ANINDA AÇILIR) ==================== -->
+    <section id="auth-screen" class="flex-1 flex flex-col items-center justify-center px-4 py-8 safe-top safe-bottom">
+        <div class="w-full max-w-md space-y-6">
+
+            <!-- Üst Durum Rozeti (Engellemez) -->
+            <div class="flex justify-end">
+                <span class="sync-status-pill inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-white border border-[#E2E8F0] text-black shadow-xs">
+                    <span class="sync-status-dot w-2 h-2 rounded-full bg-[#00B5A0]"></span>
+                    <span class="sync-status-text">Hazır</span>
+                </span>
+            </div>
+
+            <!-- Marka Logosu ve Başlık -->
+            <div class="flex flex-col items-center text-center">
+                <div class="w-28 h-28 rounded-full bg-white shadow-lg border border-[#E2E8F0] flex items-center justify-center mb-3.5 overflow-hidden">
+                    <!-- Özel Inline SVG Logo: Beyaz Daire + Turkuaz h & Siyah g + Kavisli hadi gari -->
+                    <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hadi Gari Kurye Logosu">
+                        <defs>
+                            <path id="auth-logo-curve" d="M 28,136 A 76,76 0 0,0 172,136" fill="none" />
+                        </defs>
+                        <circle cx="100" cy="100" r="98" fill="#FFFFFF" />
+                        <text x="95" y="122" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="94" fill="#000000" letter-spacing="-4">g</text>
+                        <text x="43" y="118" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="96" fill="#00B5A0" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">h</text>
+                        <text font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="0.5">
+                            <textPath href="#auth-logo-curve" startOffset="50%" text-anchor="middle">
+                                <tspan fill="#000000">hadi </tspan><tspan fill="#00B5A0">gari</tspan>
+                            </textPath>
+                        </text>
+                    </svg>
+                </div>
+                <div class="flex items-baseline gap-1">
+                    <span class="font-display text-3xl font-extrabold tracking-tight text-black">hadi</span>
+                    <span class="font-display text-3xl font-extrabold tracking-tight text-[#00B5A0]">gari</span>
+                </div>
+                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-neutral-500 mt-1">İNCİRLİOVA • HIZLI KURYE</p>
+            </div>
+
+            <!-- Müşteri Giriş / Kayıt Kartı -->
+            <div class="bg-white rounded-[20px] shadow-md border border-[#E2E8F0] p-6 space-y-5">
+                <!-- Giriş Yap / Kayıt Ol Geçişi -->
+                <div class="grid grid-cols-2 gap-1.5 bg-[#F7F9F9] p-1.5 rounded-[14px] border border-[#E2E8F0]">
+                    <button id="cust-mode-login" type="button" onclick="switchAuthMode('login')"
+                        class="py-3 rounded-[10px] text-sm font-extrabold bg-black text-white transition">
+                        Giriş Yap
+                    </button>
+                    <button id="cust-mode-register" type="button" onclick="switchAuthMode('register')"
+                        class="py-3 rounded-[10px] text-sm font-bold text-neutral-500 hover:text-black transition">
+                        Kayıt Ol
+                    </button>
+                </div>
+
+                <!-- Giriş Yap Formu -->
+                <form id="form-login" class="space-y-4">
+                    <div>
+                        <label for="login-phone" class="text-xs font-bold text-black block mb-1.5">Telefon Numarası</label>
+                        <input id="login-phone" type="tel" autocomplete="tel" required placeholder="05XX XXX XX XX"
+                            class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-semibold text-black transition">
+                    </div>
+                    <div>
+                        <label for="login-password" class="text-xs font-bold text-black block mb-1.5">Şifre</label>
+                        <input id="login-password" type="password" autocomplete="current-password" required placeholder="Şifrenizi girin"
+                            class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-semibold text-black transition">
+                    </div>
+                    <button type="submit"
+                        class="w-full py-4 rounded-[14px] bg-[#00B5A0] hover:bg-black text-white font-extrabold text-sm shadow-lg shadow-[#00B5A0]/25 transition active:scale-[0.98]">
+                        Giriş Yap
+                    </button>
+                </form>
+
+                <!-- Kayıt Ol Formu -->
+                <form id="form-register" class="hidden space-y-4">
+                    <div>
+                        <label for="reg-name" class="text-xs font-bold text-black block mb-1.5">Ad Soyad</label>
+                        <input id="reg-name" type="text" autocomplete="name" required placeholder="Adınız ve Soyadınız"
+                            class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-semibold text-black transition">
+                    </div>
+                    <div>
+                        <label for="reg-phone" class="text-xs font-bold text-black block mb-1.5">Telefon Numarası</label>
+                        <input id="reg-phone" type="tel" autocomplete="tel" required placeholder="05XX XXX XX XX"
+                            class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-semibold text-black transition">
+                    </div>
+                    <div>
+                        <label for="reg-password" class="text-xs font-bold text-black block mb-1.5">Şifre Belirleyin</label>
+                        <input id="reg-password" type="password" autocomplete="new-password" required minlength="4" placeholder="En az 4 karakter"
+                            class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-semibold text-black transition">
+                    </div>
+                    <button type="submit"
+                        class="w-full py-4 rounded-[14px] bg-black hover:bg-[#00B5A0] text-white font-extrabold text-sm transition active:scale-[0.98]">
+                        Hesap Oluştur ve Giriş Yap
+                    </button>
+                </form>
+            </div>
+
+            <!-- Alt Bilgi ve Destek Hattı -->
+            <div class="text-center space-y-2">
+                <p class="text-xs font-bold text-neutral-500">İncirliova İçi Sabit 80 TL • Ortalama 30 Dakika Teslimat</p>
+                <div class="flex items-center justify-center gap-3">
+                    <a href="tel:05060620006" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-white border border-[#E2E8F0] px-3.5 py-2 rounded-full text-black hover:border-[#00B5A0] transition">
+                        <span>📞</span>
+                        <span>0506 062 00 06</span>
+                    </a>
+                    <a href="https://wa.me/905060620006?text=Merhaba%20Hadi%20Gari%20Kurye%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-[#E6F8F5] text-[#009684] px-3.5 py-2 rounded-full hover:bg-[#00B5A0] hover:text-white transition">
+                        <span>WhatsApp Destek</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. ANA MÜŞTERİ UYGULAMASI ==================== -->
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+
+        <!-- Sabit Üst Bar -->
+        <header class="bg-white sticky top-0 z-40 border-b border-[#E2E8F0] safe-top">
+            <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- Logo -->
+                    <div class="w-12 h-12 rounded-full bg-white shadow-xs border border-[#E2E8F0] flex items-center justify-center shrink-0 overflow-hidden">
+                        <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs><path id="hdr-logo-curve" d="M 28,136 A 76,76 0 0,0 172,136" fill="none" /></defs>
+                            <circle cx="100" cy="100" r="98" fill="#FFFFFF" />
+                            <text x="95" y="122" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="94" fill="#000000" letter-spacing="-4">g</text>
+                            <text x="43" y="118" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="96" fill="#00B5A0" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" paint-order="stroke">h</text>
+                            <text font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="25" letter-spacing="0.5">
+                                <textPath href="#hdr-logo-curve" startOffset="50%" text-anchor="middle"><tspan fill="#000000">hadi </tspan><tspan fill="#00B5A0">gari</tspan></textPath>
+                            </text>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <div class="flex items-baseline gap-1 leading-none">
+                                <span class="font-display text-lg sm:text-xl font-extrabold text-black">hadi</span>
+                                <span class="font-display text-lg sm:text-xl font-extrabold text-[#00B5A0]">gari</span>
+                            </div>
+                            <!-- Canlı / Hazır Durum Rozeti -->
+                            <span class="sync-status-pill inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#F7F9F9] border border-[#E2E8F0] text-black">
+                                <span class="sync-status-dot w-1.5 h-1.5 rounded-full bg-[#00B5A0]"></span>
+                                <span class="sync-status-text">Hazır</span>
+                            </span>
+                        </div>
+                        <p id="header-user-info" class="text-xs font-bold text-neutral-500 truncate mt-0.5">Hoş geldiniz</p>
+                    </div>
+                </div>
+
+                <!-- Çıkış Butonu -->
+                <button type="button" onclick="confirmLogout()"
+                    class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-[#F7F9F9] hover:bg-black hover:text-white text-black px-3.5 py-2.5 rounded-[12px] border border-[#E2E8F0] transition active:scale-95 shrink-0">
+                    <span>Çıkış Yap</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Ana İçerik Alanı -->
+        <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-5 space-y-5 safe-bottom">
+
+            <!-- Siyah & Turkuaz Karşılama Hero Kartı -->
+            <div class="bg-black text-white rounded-[20px] p-5 sm:p-6 shadow-md relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-[#00B5A0]/25 blur-2xl pointer-events-none"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="inline-flex items-center gap-2 bg-[#00B5A0]/15 border border-[#00B5A0]/40 text-[#00B5A0] px-3 py-1 rounded-full text-[11px] font-extrabold">
+                            <span class="w-2 h-2 rounded-full bg-[#00B5A0] pulse-teal"></span>
+                            İncirliova & Çevre Köyler
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug">
+                            Ortalama <span class="text-[#00B5A0]">30 Dakika</span> Teslimat
+                        </h1>
+                        <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                            Evrak, paket, acil eczane ve emanet gönderileriniz güvenle ve hızla adresine ulaşır.
+                        </p>
+                    </div>
+                    <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-1 border-t sm:border-t-0 border-neutral-800 pt-3 sm:pt-0 shrink-0">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">İncirliova İçi Sabit</span>
+                        <span class="text-2xl sm:text-3xl font-extrabold text-[#00B5A0]">80 TL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ana Sekmeler: Kurye Çağır / Geçmiş Taleplerim -->
+            <div class="bg-white p-1.5 rounded-[16px] border border-[#E2E8F0] grid grid-cols-2 gap-1.5 shadow-xs">
+                <button id="tab-btn-order" type="button" onclick="switchMainTab('order')"
+                    class="py-3 px-3 rounded-[12px] text-xs sm:text-sm font-extrabold bg-black text-white transition">
+                    Kurye Çağır
+                </button>
+                <button id="tab-btn-history" type="button" onclick="switchMainTab('history')"
+                    class="py-3 px-3 rounded-[12px] text-xs sm:text-sm font-bold text-neutral-600 hover:bg-[#F7F9F9] transition flex items-center justify-center gap-1.5">
+                    <span>Geçmiş Taleplerim</span>
+                    <span id="history-count-badge" class="bg-[#E6F8F5] text-[#009684] text-[11px] font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+
+            <!-- ==================== SEKME 1: KURYE ÇAĞIR / CANLI TAKİP ==================== -->
+            <div id="tab-order-panel" class="space-y-5">
+
+                <!-- Devam Eden Çağrı Hızlı Dönüş Banner'ı -->
+                <div id="active-order-banner" class="hidden bg-white border-2 border-[#00B5A0] rounded-[16px] p-4 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-3 h-3 rounded-full bg-[#00B5A0] pulse-teal shrink-0"></span>
+                        <div class="min-w-0">
+                            <p class="text-sm font-extrabold text-black truncate">Aktif kurye çağrınız devam ediyor</p>
+                            <p id="active-banner-sub" class="text-xs font-semibold text-neutral-500 truncate">Canlı durumu görüntüleyin</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openTrackingView()"
+                        class="bg-black hover:bg-[#00B5A0] text-white text-xs font-extrabold px-4 py-2.5 rounded-[12px] shrink-0 transition active:scale-95">
+                        Takip Et
+                    </button>
+                </div>
+
+                <!-- CANLI 4 AŞAMALI SİPARİŞ TAKİP KARTI -->
+                <section id="live-tracking-card" class="hidden bg-white rounded-[20px] shadow-sm border border-[#E2E8F0] overflow-hidden">
+                    <!-- Durum Üst Başlığı -->
+                    <div id="track-header-bg" class="bg-black text-white p-5 sm:p-6 transition-colors">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-bold text-[#00B5A0] mb-2">
+                                    <span id="track-live-dot" class="w-2 h-2 rounded-full bg-[#00B5A0] animate-pulse"></span>
+                                    <span id="track-order-no">#HG-0000</span>
+                                </div>
+                                <h2 id="track-status-title" class="text-xl sm:text-2xl font-extrabold tracking-tight">Talep Alındı</h2>
+                                <p id="track-status-desc" class="text-xs sm:text-sm text-neutral-300 mt-1">Talebiniz iletildi, kuryemiz onaylamak üzere.</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span id="track-created-time" class="text-xs font-bold bg-white/10 px-3 py-1.5 rounded-[10px] text-white inline-block">--:--</span>
+                                <p class="text-[11px] font-extrabold text-[#00B5A0] mt-1.5">Ortalama 30 dk</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Aşamalı İlerleme Çubuğu -->
+                    <div id="track-stepper-wrap" class="p-5 sm:p-6 border-b border-[#E2E8F0] bg-[#F7F9F9]">
+                        <div class="grid grid-cols-4 gap-2 relative">
+                            <div class="absolute top-4 left-[12%] right-[12%] h-1 bg-[#E2E8F0] rounded-full z-0">
+                                <div id="track-progress-bar" class="h-full bg-[#00B5A0] rounded-full transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <div id="step-dot-1" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 bg-[#00B5A0] border-[#00B5A0] text-white">1</div>
+                                <span id="step-lbl-1" class="text-[11px] sm:text-xs font-bold mt-2 text-black leading-tight">Talep<br>Alındı</span>
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <div id="step-dot-2" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 bg-white border-neutral-300 text-neutral-400">2</div>
+                                <span id="step-lbl-2" class="text-[11px] sm:text-xs font-semibold mt-2 text-neutral-400 leading-tight">Kurye<br>Yola Çıktı</span>
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <div id="step-dot-3" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 bg-white border-neutral-300 text-neutral-400">3</div>
+                                <span id="step-lbl-3" class="text-[11px] sm:text-xs font-semibold mt-2 text-neutral-400 leading-tight">Paket<br>Alındı</span>
+                            </div>
+                            <div class="relative z-10 flex flex-col items-center text-center">
+                                <div id="step-dot-4" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 bg-white border-neutral-300 text-neutral-400">4</div>
+                                <span id="step-lbl-4" class="text-[11px] sm:text-xs font-semibold mt-2 text-neutral-400 leading-tight">Teslim<br>Edildi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gönderi Detayları -->
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <!-- Bölge & Ücret Özeti -->
+                        <div class="bg-[#E6F8F5] border border-[#00B5A0]/35 rounded-[14px] p-4 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#009684]">Teslimat Bölgesi & Ücret</p>
+                                <p id="track-zone-label" class="text-sm font-extrabold text-black mt-0.5">İncirliova İçi (Merkez)</p>
+                            </div>
+                            <span id="track-price-badge" class="text-sm sm:text-base font-extrabold bg-black text-white px-3.5 py-1.5 rounded-[10px]">80 TL</span>
+                        </div>
+
+                        <!-- Atanan Kurye (Kabul edilince görünür) -->
+                        <div id="track-courier-box" class="hidden bg-black text-white rounded-[14px] px-4 py-3 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-full bg-[#00B5A0] text-white flex items-center justify-center text-xs font-extrabold">✓</span>
+                                <div>
+                                    <p class="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Görevli Kurye</p>
+                                    <p id="track-courier-name" class="text-sm font-extrabold text-white">-</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-extrabold text-[#00B5A0]">Ortalama 30 dk</span>
+                        </div>
+
+                        <!-- Adresler -->
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-[10px] bg-[#E6F8F5] text-[#00B5A0] flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><circle cx="10" cy="10" r="4.5"/></svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400">Alınacak Adres</p>
+                                    <p id="track-pickup" class="text-sm font-bold text-black break-words mt-0.5">-</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-[10px] bg-black text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4 text-[#00B5A0]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400">Teslim Edilecek Adres</p>
+                                    <p id="track-dropoff" class="text-sm font-bold text-black break-words mt-0.5">-</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Etiketler -->
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-[#E2E8F0]">
+                            <span id="track-package" class="text-xs font-extrabold bg-[#E6F8F5] text-[#009684] px-3 py-1.5 rounded-[10px]">Evrak / Dosya</span>
+                            <span id="track-payment" class="text-xs font-bold bg-black text-white px-3 py-1.5 rounded-[10px]">Kapıda Nakit</span>
+                            <span id="track-recipient-phone-badge" class="hidden text-xs font-bold bg-[#F7F9F9] text-black border border-[#E2E8F0] px-3 py-1.5 rounded-[10px]">Alıcı: -</span>
+                        </div>
+
+                        <!-- Not -->
+                        <div id="track-note-box" class="hidden bg-[#F7F9F9] border-l-4 border-[#00B5A0] rounded-r-[12px] p-3.5 text-xs text-black">
+                            <span class="font-extrabold">Not: </span><span id="track-note-text"></span>
+                        </div>
+
+                        <!-- 1-Tap Destek Butonları (Takip Kartı İçi) -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-2">
+                            <a id="track-wa-btn" href="https://wa.me/905060620006" target="_blank" rel="noopener noreferrer"
+                                class="py-3 px-3 rounded-[12px] bg-[#00B5A0] hover:bg-[#009684] text-white font-extrabold text-xs sm:text-sm text-center transition active:scale-[0.98]">
+                                WhatsApp Destek
+                            </a>
+                            <a href="tel:05060620006"
+                                class="py-3 px-3 rounded-[12px] bg-black hover:bg-[#111111] text-white font-extrabold text-xs sm:text-sm text-center transition active:scale-[0.98]">
+                                📞 0506 062 00 06
+                            </a>
+                        </div>
+
+                        <!-- Alt Aksiyonlar -->
+                        <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-[#E2E8F0]">
+                            <button id="btn-cancel-order" type="button" onclick="confirmCancelOrder()"
+                                class="hidden flex-1 py-3.5 px-4 rounded-[12px] font-bold text-sm bg-white text-black hover:bg-[#F7F9F9] border-2 border-[#E2E8F0] transition active:scale-[0.98]">
+                                Çağrıyı İptal Et
+                            </button>
+                            <button type="button" onclick="openNewOrderForm()"
+                                class="flex-1 py-3.5 px-4 rounded-[12px] font-extrabold text-sm bg-[#E6F8F5] text-[#009684] hover:bg-[#00B5A0] hover:text-white transition active:scale-[0.98]">
+                                + Yeni Kurye Çağır
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- KURYE ÇAĞIR FORMU -->
+                <section id="order-form-card" class="bg-white rounded-[20px] shadow-sm border border-[#E2E8F0] overflow-hidden">
+                    <div class="p-5 sm:p-6 border-b border-[#E2E8F0]">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-black tracking-tight">Kurye Çağır</h2>
+                        <p class="text-xs sm:text-sm text-neutral-500 mt-0.5">Adres ve gönderi bilgilerinizi girin, hemen yola çıkalım.</p>
+                    </div>
+
+                    <form id="order-form" class="p-5 sm:p-6 space-y-5" novalidate>
+
+                        <!-- 1. Alınacak Adres + Konumumu Bul GPS Butonu -->
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label for="pickup-address" class="text-xs sm:text-sm font-extrabold text-black flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#00B5A0]"></span>
+                                    Alınacak Adres
+                                </label>
+                                <button id="btn-gps" type="button" onclick="findMyLocation()"
+                                    class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white bg-[#00B5A0] hover:bg-[#009684] px-3 py-1.5 rounded-[10px] transition active:scale-95">
+                                    <span>📍</span>
+                                    <span id="gps-btn-text">Konumumu Bul</span>
+                                </button>
+                            </div>
+                            <input id="pickup-address" type="text" required placeholder="Örn: İstiklal Mah. Atatürk Cad. No:14"
+                                class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-medium text-black transition">
+                            <input id="pickup-coords" type="hidden" value="">
+                        </div>
+
+                        <!-- 2. Teslimat Bölgesi ve Ücret Seçimi -->
+                        <div class="space-y-3">
+                            <label class="text-xs sm:text-sm font-extrabold text-black block">Teslimat Bölgesi</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <button id="region-btn-center" type="button" onclick="selectRegion('center')"
+                                    class="p-4 rounded-[14px] border-2 text-left transition border-[#00B5A0] bg-[#E6F8F5]">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-sm font-extrabold text-black">İncirliova İçi (Merkez)</span>
+                                        <span class="text-xs font-extrabold bg-black text-white px-2.5 py-1 rounded-[8px]">80 TL</span>
+                                    </div>
+                                    <p class="text-xs font-semibold text-[#009684] mt-1">Sabit 80 TL • Ort. 30 dk</p>
+                                </button>
+                                <button id="region-btn-village" type="button" onclick="selectRegion('village')"
+                                    class="p-4 rounded-[14px] border-2 text-left transition border-[#E2E8F0] bg-white hover:border-black">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-sm font-extrabold text-black">Köyler / Çevre Mahalleler</span>
+                                        <span class="text-[11px] font-extrabold bg-[#F7F9F9] text-black border border-[#E2E8F0] px-2 py-1 rounded-[8px]">Görüşülür</span>
+                                    </div>
+                                    <p class="text-xs font-medium text-neutral-500 mt-1">Köy / Mesafe Ücreti Görüşülür</p>
+                                </button>
+                            </div>
+
+                            <!-- Dinamik Ücret Gösterim Çubuğu -->
+                            <div class="bg-black text-white rounded-[12px] px-4 py-3 flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-neutral-300">Teslimat Ücreti:</span>
+                                <span id="region-price-display" class="text-sm sm:text-base font-extrabold text-[#00B5A0]">80 TL</span>
+                            </div>
+
+                            <!-- Köy / Çevre Mahalle Çipleri + Manuel Giriş -->
+                            <div id="village-picker-wrap" class="hidden bg-[#F7F9F9] border border-[#E2E8F0] rounded-[14px] p-4 space-y-3">
+                                <label class="text-xs font-extrabold text-black block">Köy / Mahalle Seçin veya Yazın</label>
+                                <div id="village-chips" class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="selectVillage(this, 'Acarlar')" class="v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]">Acarlar</button>
+                                    <button type="button" onclick="selectVillage(this, 'Erbeyli')" class="v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]">Erbeyli</button>
+                                    <button type="button" onclick="selectVillage(this, 'Sandıklı')" class="v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]">Sandıklı</button>
+                                    <button type="button" onclick="selectVillage(this, 'Yazıdere')" class="v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]">Yazıdere</button>
+                                    <button type="button" onclick="selectVillage(this, 'Hacıaliobası')" class="v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]">Hacıaliobası</button>
+                                    <button type="button" onclick="selectVillage(this, 'Sınırteke')" class="v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]">Sınırteke</button>
+                                    <button type="button" onclick="selectVillage(this, 'Diğer/Manuel Giriş')" class="v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]">Diğer/Manuel Giriş</button>
+                                </div>
+                                <input id="village-manual-input" type="text" placeholder="Köy veya çevre mahalle adı yazın..."
+                                    class="w-full px-3.5 py-3 rounded-[10px] border border-[#E2E8F0] bg-white focus:border-[#00B5A0] outline-none text-xs font-semibold text-black">
+                            </div>
+                        </div>
+
+                        <!-- 3. Teslim Edilecek Adres -->
+                        <div>
+                            <label for="dropoff-address" class="text-xs sm:text-sm font-extrabold text-black flex items-center gap-1.5 mb-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-black"></span>
+                                Teslim Edilecek Adres
+                            </label>
+                            <input id="dropoff-address" type="text" required placeholder="Cumhuriyet Mah., İncirliova / Aydın"
+                                class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-medium text-black transition">
+                        </div>
+
+                        <!-- 4. Alıcı Telefonu & Notlar -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="recipient-phone" class="text-xs sm:text-sm font-bold text-black block mb-1.5">
+                                    Alıcı Telefonu <span class="text-neutral-400 font-medium">(İsteğe bağlı)</span>
+                                </label>
+                                <input id="recipient-phone" type="tel" placeholder="05XX XXX XX XX"
+                                    class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-medium text-black transition">
+                            </div>
+                            <div>
+                                <label for="order-note" class="text-xs sm:text-sm font-bold text-black block mb-1.5">
+                                    Not <span class="text-neutral-400 font-medium">(İsteğe bağlı)</span>
+                                </label>
+                                <input id="order-note" type="text" placeholder="Kapıda arayın, zil bozuk vb."
+                                    class="w-full px-4 py-3.5 rounded-[12px] border border-[#E2E8F0] bg-[#F7F9F9] focus:bg-white focus:border-[#00B5A0] focus:ring-4 focus:ring-[#00B5A0]/15 outline-none text-sm font-medium text-black transition">
+                            </div>
+                        </div>
+
+                        <!-- 5. Gönderi Türü (Yemek ve Market YOKTUR) -->
+                        <div>
+                            <label class="text-xs sm:text-sm font-extrabold text-black block mb-2">Gönderi Türü</label>
+                            <div id="package-chips" class="flex flex-wrap gap-2">
+                                <button type="button" data-value="Evrak / Dosya" onclick="selectPackageType(this)"
+                                    class="pkg-chip py-2.5 px-4 rounded-full border-2 text-xs sm:text-sm font-bold transition border-[#00B5A0] bg-[#E6F8F5] text-[#009684]">
+                                    Evrak / Dosya
+                                </button>
+                                <button type="button" data-value="Paket / Koli" onclick="selectPackageType(this)"
+                                    class="pkg-chip py-2.5 px-4 rounded-full border-2 text-xs sm:text-sm font-bold transition border-[#E2E8F0] bg-white text-neutral-700 hover:border-black hover:text-black">
+                                    Paket / Koli
+                                </button>
+                                <button type="button" data-value="Eczane / Acil" onclick="selectPackageType(this)"
+                                    class="pkg-chip py-2.5 px-4 rounded-full border-2 text-xs sm:text-sm font-bold transition border-[#E2E8F0] bg-white text-neutral-700 hover:border-black hover:text-black">
+                                    Eczane / Acil
+                                </button>
+                                <button type="button" data-value="Emanet / Anahtar" onclick="selectPackageType(this)"
+                                    class="pkg-chip py-2.5 px-4 rounded-full border-2 text-xs sm:text-sm font-bold transition border-[#E2E8F0] bg-white text-neutral-700 hover:border-black hover:text-black">
+                                    Emanet / Anahtar
+                                </button>
+                                <button type="button" data-value="Diğer" onclick="selectPackageType(this)"
+                                    class="pkg-chip py-2.5 px-4 rounded-full border-2 text-xs sm:text-sm font-bold transition border-[#E2E8F0] bg-white text-neutral-700 hover:border-black hover:text-black">
+                                    Diğer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 6. Ödeme Yöntemi (IBAN / Havale YOKTUR) -->
+                        <div>
+                            <label class="text-xs sm:text-sm font-extrabold text-black block mb-2">Ödeme Yöntemi</label>
+                            <div id="payment-options" class="grid grid-cols-2 gap-3">
+                                <button type="button" data-value="Kapıda Nakit" onclick="selectPaymentMethod(this)"
+                                    class="pay-btn py-3.5 px-4 rounded-[12px] border-2 text-xs sm:text-sm font-extrabold transition text-center border-black bg-black text-white">
+                                    Kapıda Nakit
+                                </button>
+                                <button type="button" data-value="Kapıda Kredi Kartı" onclick="selectPaymentMethod(this)"
+                                    class="pay-btn py-3.5 px-4 rounded-[12px] border-2 text-xs sm:text-sm font-bold transition text-center border-[#E2E8F0] bg-white text-neutral-700 hover:border-[#00B5A0]">
+                                    Kapıda Kredi Kartı
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Birincil CTA Butonu -->
+                        <button type="submit"
+                            class="w-full py-4 px-6 rounded-[14px] bg-[#00B5A0] hover:bg-black text-white font-extrabold text-base shadow-lg shadow-[#00B5A0]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span>Hemen Kurye Çağır</span>
+                        </button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- ==================== SEKME 2: GEÇMİŞ TALEPLERİM ==================== -->
+            <div id="tab-history-panel" class="hidden space-y-3">
+                <div id="history-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Alt Destek & İletişim Kartı -->
+            <div class="bg-white rounded-[18px] p-4 sm:p-5 shadow-xs border border-[#E2E8F0]">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-neutral-400">Hızlı Destek Hattı</p>
+                        <p class="text-base font-extrabold text-black mt-0.5">Hadi Gari Kurye • 0506 062 00 06</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 w-full sm:w-auto">
+                        <a href="https://wa.me/905060620006?text=Merhaba%20Hadi%20Gari%20Kurye%2C%20destek%20almak%20istiyorum." target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-[12px] font-extrabold text-xs sm:text-sm bg-[#00B5A0] hover:bg-[#009684] text-white transition active:scale-95">
+                            WhatsApp
+                        </a>
+                        <a href="tel:05060620006"
+                            class="inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-[12px] font-extrabold text-xs sm:text-sm bg-black hover:bg-[#111111] text-white transition active:scale-95">
+                            📞 Hemen Ara
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ==================== HİBRİT VERİ KATMANI & UYGULAMA MANTIĞI ==================== -->
+    <script type="module">
+        // ==========================================
+        // 1. YEREL DEPOLAMA & SENKRON ŞİFRELEME (0ms AÇILIŞ)
+        // ==========================================
+        const KEYS = {
+            orders: 'hg_orders_v1',
+            customers: 'hg_customers_v1',
+            session: 'hg_customer_session_v1'
+        };
+
+        function hashPassword(plain) {
+            const input = `hg_cust_salt_2026_${String(plain || '')}`;
+            let h1 = 0xdeadbeef ^ input.length;
+            let h2 = 0x41c6ce57 ^ input.length;
+            for (let i = 0; i < input.length; i++) {
+                const ch = input.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+        }
+
+        function readJson(key, fallback) {
+            try {
+                const raw = window.localStorage.getItem(key);
+                if (!raw) return fallback;
+                return JSON.parse(raw);
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function writeJson(key, val) {
+            try {
+                if (val === null || val === undefined) window.localStorage.removeItem(key);
+                else window.localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {}
+        }
+
+        // Uygulama Durumu (sayfa açıldığı anda yerel hafızadan yüklenir)
+        let allOrders = readJson(KEYS.orders, []);
+        let allCustomers = readJson(KEYS.customers, []);
+        let currentCustomer = readJson(KEYS.session, null);
+
+        let mainTab = 'order'; // 'order' | 'history'
+        let forceShowForm = false;
+        let trackedOrderId = null;
+
+        // Form Seçimleri
+        let selectedRegion = 'center'; // 'center' | 'village'
+        let selectedVillage = '';
+        let selectedPackageType = 'Evrak / Dosya';
+        let selectedPaymentMethod = 'Kapıda Nakit';
+
+        let pendingConfirmFn = null;
+
+        // Sekmeler arası anlık yerel senkronizasyon
+        let bc = null;
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                bc = new BroadcastChannel('hg_customer_sync_channel');
+                bc.onmessage = (ev) => {
+                    if (ev?.data?.type === 'SYNC') {
+                        allOrders = readJson(KEYS.orders, []);
+                        allCustomers = readJson(KEYS.customers, []);
+                        if (currentCustomer) renderApp();
+                    }
+                };
+            }
+        } catch (e) {}
+
+        function notifyTabs() {
+            try { if (bc) bc.postMessage({ type: 'SYNC', ts: Date.now() }); } catch (e) {}
+        }
+
+        // ==========================================
+        // 2. ARKA PLAN FİREBASE SENKRONİZASYONU (ENGELLEMEZ)
+        // Ortak koleksiyon isimleri: hg_orders, hg_customers
+        // ==========================================
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'hadi-gari-kurye';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let fbDb = null;
+        let fbUser = null;
+        let fbMod = null;
+        let isLive = false;
+
+        function setConnectionStatus(live) {
+            isLive = live;
+            document.querySelectorAll('.sync-status-text').forEach((el) => {
+                el.textContent = live ? 'Canlı' : 'Hazır';
+            });
+            document.querySelectorAll('.sync-status-dot').forEach((el) => {
+                el.className = live
+                    ? 'sync-status-dot w-2 h-2 rounded-full bg-[#00B5A0] pulse-teal'
+                    : 'sync-status-dot w-2 h-2 rounded-full bg-[#00B5A0]';
+            });
+        }
+
+        async function initFirebaseBackground() {
+            if (!firebaseConfig) {
+                setConnectionStatus(false);
+                return;
+            }
+            try {
+                const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('TIMEOUT')), 3000));
+                const setup = (async () => {
+                    const [appM, authM, fsM] = await Promise.all([
+                        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+                        import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                    ]);
+                    const app = appM.initializeApp(firebaseConfig);
+                    const auth = authM.getAuth(app);
+                    const db = fsM.getFirestore(app);
+                    const cred = initialAuthToken
+                        ? await authM.signInWithCustomToken(auth, initialAuthToken)
+                        : await authM.signInAnonymously(auth);
+                    return { db, user: cred.user, fsM };
+                })();
+
+                const res = await Promise.race([setup, timeout]);
+                fbDb = res.db;
+                fbUser = res.user;
+                fbMod = res.fsM;
+                setConnectionStatus(true);
+                attachListeners();
+            } catch (e) {
+                setConnectionStatus(false);
+            }
+        }
+
+        function attachListeners() {
+            if (!fbUser || !fbDb || !fbMod) return;
+            const { collection, onSnapshot } = fbMod;
+
+            // Müşteri hesapları (hg_customers)
+            const custCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'hg_customers');
+            onSnapshot(
+                custCol,
+                (snap) => {
+                    const map = new Map(allCustomers.map((c) => [c.phone || c.id, c]));
+                    snap.forEach((d) => {
+                        const data = { id: d.id, ...d.data() };
+                        map.set(data.phone || data.id, data);
+                    });
+                    allCustomers = Array.from(map.values());
+                    writeJson(KEYS.customers, allCustomers);
+                },
+                () => setConnectionStatus(false)
+            );
+
+            // Siparişler (hg_orders)
+            const orderCol = collection(fbDb, 'artifacts', appId, 'public', 'data', 'hg_orders');
+            onSnapshot(
+                orderCol,
+                (snap) => {
+                    const map = new Map(allOrders.map((o) => [o.id, o]));
+                    snap.forEach((d) => {
+                        const incoming = { id: d.id, ...d.data() };
+                        const existing = map.get(incoming.id);
+                        if (!existing || (incoming.updatedAtMs || 0) >= (existing.updatedAtMs || 0)) {
+                            map.set(incoming.id, incoming);
+                        }
+                    });
+                    allOrders = Array.from(map.values()).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+                    writeJson(KEYS.orders, allOrders);
+                    if (currentCustomer) renderApp();
+                },
+                () => setConnectionStatus(false)
+            );
+        }
+
+        async function syncDoc(colName, docId, payload) {
+            if (!isLive || !fbUser || !fbDb || !fbMod) return;
+            try {
+                const ref = fbMod.doc(fbDb, 'artifacts', appId, 'public', 'data', colName, docId);
+                await fbMod.setDoc(ref, payload, { merge: true });
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 3. YARDIMCI FONKSİYONLAR & TOAST / MODAL
+        // ==========================================
+        function normalizePhone(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (digits.startsWith('90') && digits.length === 12) digits = '0' + digits.slice(2);
+            else if (digits.length === 10 && digits.startsWith('5')) digits = '0' + digits;
+            return digits;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatTime(ms) {
+            if (!ms) return '--:--';
+            return new Date(ms).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatDate(ms) {
+            if (!ms) return '';
+            return new Date(ms).toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function showToast(msg, variant = 'teal') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const el = document.createElement('div');
+            const cls = variant === 'teal'
+                ? 'bg-[#00B5A0] text-white border-[#009684]'
+                : 'bg-black text-white border-neutral-800';
+            el.className = `toast-enter pointer-events-auto px-4 py-3 rounded-[14px] shadow-xl border text-xs sm:text-sm font-extrabold ${cls}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => el.remove(), 260);
+            }, 3200);
+        }
+
+        function showConfirmModal(title, message, okText, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            document.getElementById('confirm-ok-btn').textContent = okText || 'Onayla';
+            pendingConfirmFn = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            pendingConfirmFn = null;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+        document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+            const fn = pendingConfirmFn;
+            closeConfirmModal();
+            if (typeof fn === 'function') fn();
+        });
+
+        // ==========================================
+        // 4. KİMLİK DOĞRULAMA (GİRİŞ / KAYIT / OTURUM)
+        // ==========================================
+        window.switchAuthMode = function (mode) {
+            const btnLogin = document.getElementById('cust-mode-login');
+            const btnReg = document.getElementById('cust-mode-register');
+            const formLogin = document.getElementById('form-login');
+            const formReg = document.getElementById('form-register');
+
+            if (mode === 'login') {
+                btnLogin.className = 'py-3 rounded-[10px] text-sm font-extrabold bg-black text-white transition';
+                btnReg.className = 'py-3 rounded-[10px] text-sm font-bold text-neutral-500 hover:text-black transition';
+                formLogin.classList.remove('hidden');
+                formReg.classList.add('hidden');
+            } else {
+                btnReg.className = 'py-3 rounded-[10px] text-sm font-extrabold bg-black text-white transition';
+                btnLogin.className = 'py-3 rounded-[10px] text-sm font-bold text-neutral-500 hover:text-black transition';
+                formReg.classList.remove('hidden');
+                formLogin.classList.add('hidden');
+            }
+        };
+
+        // Kayıt Ol
+        document.getElementById('form-register').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = normalizePhone(document.getElementById('reg-phone').value);
+            const pw = document.getElementById('reg-password').value;
+
+            if (!name) return showToast('Lütfen adınızı ve soyadınızı girin.', 'dark');
+            if (phone.length < 10) return showToast('Lütfen geçerli bir telefon numarası girin.', 'dark');
+            if (pw.length < 4) return showToast('Şifreniz en az 4 karakter olmalıdır.', 'dark');
+
+            if (allCustomers.some((c) => c.phone === phone)) {
+                showToast('Bu numara zaten kayıtlı. Giriş Yap sekmesini kullanabilirsiniz.', 'dark');
+                switchAuthMode('login');
+                document.getElementById('login-phone').value = phone;
+                return;
+            }
+
+            const newCustomer = {
+                id: phone,
+                name,
+                phone,
+                passwordHash: hashPassword(pw),
+                createdAtMs: Date.now()
+            };
+
+            allCustomers.push(newCustomer);
+            writeJson(KEYS.customers, allCustomers);
+            syncDoc('hg_customers', phone, newCustomer);
+            notifyTabs();
+
+            loginCustomer(newCustomer);
+            showToast(`Hoş geldiniz ${name}!`, 'teal');
+            e.target.reset();
+        });
+
+        // Giriş Yap
+        document.getElementById('form-login').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phone = normalizePhone(document.getElementById('login-phone').value);
+            const pw = document.getElementById('login-password').value;
+
+            if (phone.length < 10) return showToast('Lütfen geçerli bir telefon numarası girin.', 'dark');
+            if (!pw) return showToast('Lütfen şifrenizi girin.', 'dark');
+
+            const customer = allCustomers.find((c) => c.phone === phone);
+            if (!customer) {
+                return showToast('Bu telefon numarasıyla kayıt bulunamadı. Kayıt Ol sekmesinden hesap açabilirsiniz.', 'dark');
+            }
+            if (customer.passwordHash !== hashPassword(pw)) {
+                return showToast('Şifre hatalı. Lütfen tekrar deneyin.', 'dark');
+            }
+
+            loginCustomer(customer);
+            showToast(`Tekrar hoş geldiniz ${customer.name}!`, 'teal');
+            e.target.reset();
+        });
+
+        function loginCustomer(customer) {
+            currentCustomer = { id: customer.id || customer.phone, name: customer.name, phone: customer.phone };
+            writeJson(KEYS.session, currentCustomer);
+            mainTab = 'order';
+            forceShowForm = false;
+            trackedOrderId = null;
+
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            document.getElementById('header-user-info').textContent = `${currentCustomer.name} • ${currentCustomer.phone}`;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.confirmLogout = function () {
+            showConfirmModal(
+                'Çıkış Yap',
+                'Hesabınızdan çıkış yapmak istediğinize emin misiniz?',
+                'Çıkış Yap',
+                () => {
+                    currentCustomer = null;
+                    trackedOrderId = null;
+                    writeJson(KEYS.session, null);
+                    document.getElementById('main-app').classList.add('hidden');
+                    document.getElementById('auth-screen').classList.remove('hidden');
+                    showToast('Güvenle çıkış yapıldı.', 'dark');
+                }
+            );
+        };
+
+        // ==========================================
+        // 5. SEKMELER & FORM ETKİLEŞİMLERİ
+        // ==========================================
+        window.switchMainTab = function (tab) {
+            mainTab = tab;
+            const btnOrder = document.getElementById('tab-btn-order');
+            const btnHist = document.getElementById('tab-btn-history');
+            const pnlOrder = document.getElementById('tab-order-panel');
+            const pnlHist = document.getElementById('tab-history-panel');
+
+            if (tab === 'order') {
+                btnOrder.className = 'py-3 px-3 rounded-[12px] text-xs sm:text-sm font-extrabold bg-black text-white transition';
+                btnHist.className = 'py-3 px-3 rounded-[12px] text-xs sm:text-sm font-bold text-neutral-600 hover:bg-[#F7F9F9] transition flex items-center justify-center gap-1.5';
+                pnlOrder.classList.remove('hidden');
+                pnlHist.classList.add('hidden');
+            } else {
+                btnHist.className = 'py-3 px-3 rounded-[12px] text-xs sm:text-sm font-extrabold bg-black text-white transition flex items-center justify-center gap-1.5';
+                btnOrder.className = 'py-3 px-3 rounded-[12px] text-xs sm:text-sm font-bold text-neutral-600 hover:bg-[#F7F9F9] transition';
+                pnlHist.classList.remove('hidden');
+                pnlOrder.classList.add('hidden');
+            }
+            renderApp();
+        };
+
+        window.selectRegion = function (region) {
+            selectedRegion = region;
+            const btnCenter = document.getElementById('region-btn-center');
+            const btnVillage = document.getElementById('region-btn-village');
+            const picker = document.getElementById('village-picker-wrap');
+            const priceDisplay = document.getElementById('region-price-display');
+
+            if (region === 'center') {
+                btnCenter.className = 'p-4 rounded-[14px] border-2 text-left transition border-[#00B5A0] bg-[#E6F8F5]';
+                btnVillage.className = 'p-4 rounded-[14px] border-2 text-left transition border-[#E2E8F0] bg-white hover:border-black';
+                picker.classList.add('hidden');
+                priceDisplay.textContent = '80 TL';
+            } else {
+                btnVillage.className = 'p-4 rounded-[14px] border-2 text-left transition border-[#00B5A0] bg-[#E6F8F5]';
+                btnCenter.className = 'p-4 rounded-[14px] border-2 text-left transition border-[#E2E8F0] bg-white hover:border-black';
+                picker.classList.remove('hidden');
+                priceDisplay.textContent = 'Köy / Mesafe Ücreti Görüşülür';
+            }
+        };
+
+        window.selectVillage = function (btn, name) {
+            selectedVillage = name;
+            document.querySelectorAll('#village-chips .v-chip').forEach((el) => {
+                if (el === btn) {
+                    el.className = 'v-chip py-2 px-3 rounded-full text-xs font-extrabold border-2 border-[#00B5A0] bg-black text-white';
+                } else {
+                    el.className = 'v-chip py-2 px-3 rounded-full text-xs font-bold border border-[#E2E8F0] bg-white text-black hover:border-[#00B5A0]';
+                }
+            });
+            const manualInput = document.getElementById('village-manual-input');
+            if (name === 'Diğer/Manuel Giriş') {
+                manualInput.value = '';
+                manualInput.focus();
+            } else {
+                manualInput.value = name;
+            }
+        };
+
+        window.selectPackageType = function (btn) {
+            selectedPackageType = btn.dataset.value;
+            document.querySelectorAll('#package-chips .pkg-chip').forEach((el) => {
+                if (el === btn) {
+                    el.className = 'pkg-chip py-2.5 px-4 rounded-full border-2 text-xs sm:text-sm font-bold transition border-[#00B5A0] bg-[#E6F8F5] text-[#009684]';
+                } else {
+                    el.className = 'pkg-chip py-2.5 px-4 rounded-full border-2 text-xs sm:text-sm font-bold transition border-[#E2E8F0] bg-white text-neutral-700 hover:border-black hover:text-black';
+                }
+            });
+        };
+
+        window.selectPaymentMethod = function (btn) {
+            selectedPaymentMethod = btn.dataset.value;
+            document.querySelectorAll('#payment-options .pay-btn').forEach((el) => {
+                if (el === btn) {
+                    el.className = 'pay-btn py-3.5 px-4 rounded-[12px] border-2 text-xs sm:text-sm font-extrabold transition text-center border-black bg-black text-white';
+                } else {
+                    el.className = 'pay-btn py-3.5 px-4 rounded-[12px] border-2 text-xs sm:text-sm font-bold transition text-center border-[#E2E8F0] bg-white text-neutral-700 hover:border-[#00B5A0]';
+                }
+            });
+        };
+
+        // GPS Konumumu Bul
+        window.findMyLocation = function () {
+            if (!navigator.geolocation) {
+                return showToast('Cihazınız konum özelliğini desteklemiyor, adresi elle yazabilirsiniz.', 'dark');
+            }
+            const label = document.getElementById('gps-btn-text');
+            label.textContent = 'Alınıyor...';
+
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    const coords = `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
+                    document.getElementById('pickup-coords').value = coords;
+                    document.getElementById('pickup-address').value = `GPS Konumu (${coords})`;
+                    label.textContent = 'Konum Eklendi ✓';
+                    showToast('GPS konumunuz alınacak adres olarak eklendi.', 'teal');
+                    setTimeout(() => (label.textContent = 'Konumumu Bul'), 2500);
+                },
+                () => {
+                    label.textContent = 'Konumumu Bul';
+                    showToast('Konum izni alınamadı, adresinizi manuel olarak yazabilirsiniz.', 'dark');
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        };
+
+        document.getElementById('pickup-address').addEventListener('input', (e) => {
+            if (!e.target.value.startsWith('GPS Konumu (')) {
+                document.getElementById('pickup-coords').value = '';
+            }
+        });
+
+        // Sipariş Oluşturma
+        document.getElementById('order-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!currentCustomer) return;
+
+            const pickupAddress = document.getElementById('pickup-address').value.trim();
+            const pickupCoords = document.getElementById('pickup-coords').value.trim();
+            const dropoffAddress = document.getElementById('dropoff-address').value.trim();
+            const recipientPhone = normalizePhone(document.getElementById('recipient-phone').value);
+            const note = document.getElementById('order-note').value.trim();
+
+            if (!pickupAddress) return showToast('Lütfen alınacak adresi girin.', 'dark');
+            if (!dropoffAddress) return showToast('Lütfen teslim edilecek adresi girin.', 'dark');
+
+            let villageName = '';
+            if (selectedRegion === 'village') {
+                villageName = document.getElementById('village-manual-input').value.trim() || selectedVillage || 'Çevre Köy / Mahalle';
+            }
+
+            const nowMs = Date.now();
+            const orderId = `ord_${nowMs}_${Math.random().toString(36).slice(2, 7)}`;
+            const orderNumber = `#HG-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            const newOrder = {
+                id: orderId,
+                orderNumber,
+                customerAccountPhone: currentCustomer.phone,
+                customerName: currentCustomer.name,
+                customerPhone: currentCustomer.phone,
+                zoneType: selectedRegion,
+                villageName,
+                priceAmount: selectedRegion === 'center' ? 80 : null,
+                priceLabel: selectedRegion === 'center' ? '80 TL' : 'Köy / Mesafe Ücreti Görüşülür',
+                estimatedTime: 'Ortalama 30 dk',
+                pickupAddress,
+                pickupCoords,
+                dropoffAddress,
+                recipientPhone,
+                packageType: selectedPackageType,
+                paymentMethod: selectedPaymentMethod,
+                note,
+                status: 'pending',
+                assignedCourier: '',
+                createdAtMs: nowMs,
+                updatedAtMs: nowMs
+            };
+
+            allOrders.unshift(newOrder);
+            writeJson(KEYS.orders, allOrders);
+            syncDoc('hg_orders', orderId, newOrder);
+            notifyTabs();
+
+            trackedOrderId = orderId;
+            forceShowForm = false;
+
+            document.getElementById('pickup-address').value = '';
+            document.getElementById('pickup-coords').value = '';
+            document.getElementById('dropoff-address').value = '';
+            document.getElementById('recipient-phone').value = '';
+            document.getElementById('order-note').value = '';
+
+            showToast(`${orderNumber} numaralı kurye çağrınız alındı!`, 'teal');
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.openNewOrderForm = function () {
+            forceShowForm = true;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.openTrackingView = function (orderId) {
+            if (orderId) trackedOrderId = orderId;
+            forceShowForm = false;
+            switchMainTab('order');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        window.confirmCancelOrder = function () {
+            const order = getTrackedOrder();
+            if (!order || order.status !== 'pending') return;
+            showConfirmModal(
+                'Çağrıyı İptal Et',
+                `${order.orderNumber} numaralı kurye çağrınızı iptal etmek istediğinize emin misiniz?`,
+                'Evet, İptal Et',
+                () => {
+                    order.status = 'cancelled';
+                    order.updatedAtMs = Date.now();
+                    writeJson(KEYS.orders, allOrders);
+                    syncDoc('hg_orders', order.id, order);
+                    notifyTabs();
+                    showToast('Çağrınız iptal edildi.', 'dark');
+                    renderApp();
+                }
+            );
+        };
+
+        // ==========================================
+        // 6. CANLI TAKİP & GEÇMİŞ LİSTELEME
+        // ==========================================
+        function getMyOrders() {
+            if (!currentCustomer) return [];
+            const phone = currentCustomer.phone;
+            return allOrders.filter((o) => o.customerAccountPhone === phone || o.customerPhone === phone);
+        }
+
+        function getTrackedOrder() {
+            const mine = getMyOrders();
+            if (trackedOrderId) {
+                const match = mine.find((o) => o.id === trackedOrderId);
+                if (match) return match;
+            }
+            const active = mine.find((o) => ['pending', 'accepted', 'picked_up'].includes(o.status));
+            if (active) {
+                trackedOrderId = active.id;
+                return active;
+            }
+            return null;
+        }
+
+        function getStatusMeta(status) {
+            const map = {
+                pending: {
+                    step: 1,
+                    progress: '0%',
+                    title: 'Talep Alındı',
+                    desc: 'Çağrınız alındı. Kuryemiz talebinizi onaylayıp yola çıkmak üzere.',
+                    headerBg: 'bg-black',
+                    badge: 'bg-black text-white',
+                    shortLabel: 'Talep Alındı'
+                },
+                accepted: {
+                    step: 2,
+                    progress: '33%',
+                    title: 'Kurye Yola Çıktı',
+                    desc: 'Kuryemiz görevi kabul etti, ortalama 30 dk içinde adresinizde.',
+                    headerBg: 'bg-[#111111]',
+                    badge: 'bg-[#E6F8F5] text-[#009684] border border-[#00B5A0]/35',
+                    shortLabel: 'Kurye Yolda'
+                },
+                picked_up: {
+                    step: 3,
+                    progress: '66%',
+                    title: 'Paket Alındı',
+                    desc: 'Gönderiniz kuryemizde, teslimat adresine doğru ilerliyor.',
+                    headerBg: 'bg-[#111111]',
+                    badge: 'bg-[#00B5A0] text-white',
+                    shortLabel: 'Paket Alındı'
+                },
+                delivered: {
+                    step: 4,
+                    progress: '100%',
+                    title: 'Teslim Edildi',
+                    desc: 'Gönderiniz güvenle teslim edildi. Hadi Gari Kurye’yi tercih ettiğiniz için teşekkürler!',
+                    headerBg: 'bg-[#009684]',
+                    badge: 'bg-[#E6F8F5] text-[#009684]',
+                    shortLabel: 'Teslim Edildi ✓'
+                },
+                cancelled: {
+                    step: 0,
+                    progress: '0%',
+                    title: 'Çağrı İptal Edildi',
+                    desc: 'Bu çağrı iptal edildi. Dilerseniz yeni bir kurye çağırabilirsiniz.',
+                    headerBg: 'bg-neutral-800',
+                    badge: 'bg-[#E2E8F0] text-neutral-700',
+                    shortLabel: 'İptal Edildi'
+                }
+            };
+            return map[status] || map.pending;
+        }
+
+        function renderApp() {
+            if (!currentCustomer) return;
+            const myOrders = getMyOrders();
+            document.getElementById('history-count-badge').textContent = myOrders.length;
+
+            const trackingCard = document.getElementById('live-tracking-card');
+            const formCard = document.getElementById('order-form-card');
+            const activeBanner = document.getElementById('active-order-banner');
+
+            const order = getTrackedOrder();
+            const hasActive = order && ['pending', 'accepted', 'picked_up'].includes(order.status);
+
+            if (order && !forceShowForm) {
+                trackingCard.classList.remove('hidden');
+                formCard.classList.add('hidden');
+                activeBanner.classList.add('hidden');
+                renderTrackingCard(order);
+            } else {
+                trackingCard.classList.add('hidden');
+                formCard.classList.remove('hidden');
+                if (hasActive) {
+                    activeBanner.classList.remove('hidden');
+                    document.getElementById('active-banner-sub').textContent = `${order.orderNumber} • ${getStatusMeta(order.status).title}`;
+                } else {
+                    activeBanner.classList.add('hidden');
+                }
+            }
+
+            renderHistory(myOrders);
+        }
+
+        function renderTrackingCard(order) {
+            const meta = getStatusMeta(order.status);
+            document.getElementById('track-header-bg').className = `${meta.headerBg} text-white p-5 sm:p-6 transition-colors`;
+            document.getElementById('track-order-no').textContent = order.orderNumber || '#HG-0000';
+            document.getElementById('track-status-title').textContent = meta.title;
+            document.getElementById('track-status-desc').textContent = meta.desc;
+            document.getElementById('track-created-time').textContent = formatTime(order.createdAtMs);
+
+            const dot = document.getElementById('track-live-dot');
+            dot.className = (order.status === 'delivered' || order.status === 'cancelled')
+                ? 'w-2 h-2 rounded-full bg-white'
+                : 'w-2 h-2 rounded-full bg-[#00B5A0] animate-pulse';
+
+            const stepperWrap = document.getElementById('track-stepper-wrap');
+            if (order.status === 'cancelled') {
+                stepperWrap.classList.add('hidden');
+            } else {
+                stepperWrap.classList.remove('hidden');
+                document.getElementById('track-progress-bar').style.width = meta.progress;
+                for (let i = 1; i <= 4; i++) {
+                    const stepDot = document.getElementById(`step-dot-${i}`);
+                    const stepLbl = document.getElementById(`step-lbl-${i}`);
+                    if (i < meta.step) {
+                        stepDot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 bg-[#00B5A0] border-[#00B5A0] text-white';
+                        stepDot.textContent = '✓';
+                        stepLbl.className = 'text-[11px] sm:text-xs font-bold mt-2 text-black leading-tight';
+                    } else if (i === meta.step) {
+                        const done = order.status === 'delivered';
+                        stepDot.className = `w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 bg-[#00B5A0] border-[#00B5A0] text-white ${done ? '' : 'pulse-teal'}`;
+                        stepDot.textContent = done ? '✓' : String(i);
+                        stepLbl.className = 'text-[11px] sm:text-xs font-extrabold mt-2 text-[#009684] leading-tight';
+                    } else {
+                        stepDot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 bg-white border-neutral-300 text-neutral-400';
+                        stepDot.textContent = String(i);
+                        stepLbl.className = 'text-[11px] sm:text-xs font-semibold mt-2 text-neutral-400 leading-tight';
+                    }
+                }
+            }
+
+            const zoneText = order.zoneType === 'center'
+                ? 'İncirliova İçi (Merkez)'
+                : `Köy / Çevre: ${order.villageName || 'Belirtilmedi'}`;
+            const priceText = order.priceAmount ? `${order.priceAmount} TL` : 'Köy / Mesafe Ücreti Görüşülür';
+
+            document.getElementById('track-zone-label').textContent = zoneText;
+            document.getElementById('track-price-badge').textContent = priceText;
+            document.getElementById('track-pickup').textContent = order.pickupAddress || '-';
+            document.getElementById('track-dropoff').textContent = order.dropoffAddress || '-';
+            document.getElementById('track-package').textContent = order.packageType || 'Evrak / Dosya';
+            document.getElementById('track-payment').textContent = order.paymentMethod || 'Kapıda Nakit';
+
+            const courierBox = document.getElementById('track-courier-box');
+            if (order.assignedCourier && order.assignedCourier.trim()) {
+                courierBox.classList.remove('hidden');
+                document.getElementById('track-courier-name').textContent = order.assignedCourier;
+            } else {
+                courierBox.classList.add('hidden');
+            }
+
+            const recBadge = document.getElementById('track-recipient-phone-badge');
+            if (order.recipientPhone && order.recipientPhone.trim()) {
+                recBadge.classList.remove('hidden');
+                recBadge.textContent = `Alıcı Tel: ${order.recipientPhone}`;
+            } else {
+                recBadge.classList.add('hidden');
+            }
+
+            const noteBox = document.getElementById('track-note-box');
+            if (order.note && order.note.trim()) {
+                noteBox.classList.remove('hidden');
+                document.getElementById('track-note-text').textContent = order.note;
+            } else {
+                noteBox.classList.add('hidden');
+            }
+
+            const cancelBtn = document.getElementById('btn-cancel-order');
+            if (order.status === 'pending') cancelBtn.classList.remove('hidden');
+            else cancelBtn.classList.add('hidden');
+
+            const waMsg = `Merhaba Hadi Gari Kurye, ${order.orderNumber} numaralı gönderim hakkında bilgi almak istiyorum.`;
+            document.getElementById('track-wa-btn').href = `https://wa.me/905060620006?text=${encodeURIComponent(waMsg)}`;
+        }
+
+        function renderHistory(orders) {
+            const listEl = document.getElementById('history-list');
+            if (!orders.length) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-[18px] p-10 text-center border border-[#E2E8F0]">
+                        <p class="text-sm font-extrabold text-black">Henüz bir kurye talebiniz yok.</p>
+                        <p class="text-xs text-neutral-500 mt-1">İlk gönderinizi oluşturduğunuzda burada listelenecektir.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = orders.map((o) => {
+                const meta = getStatusMeta(o.status);
+                const price = o.priceAmount ? `${o.priceAmount} TL` : 'Ücret Görüşülür';
+                const zone = o.zoneType === 'center' ? 'İncirliova İçi' : `Köy (${o.villageName || 'Çevre'})`;
+                return `
+                    <article class="bg-white rounded-[18px] p-4 sm:p-5 border border-[#E2E8F0] shadow-xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold bg-[#F7F9F9] border border-[#E2E8F0] px-2.5 py-1 rounded-[8px]">${escapeHtml(o.orderNumber)}</span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-[8px] ${meta.badge}">${meta.shortLabel}</span>
+                            </div>
+                            <span class="text-xs font-semibold text-neutral-500">${formatDate(o.createdAtMs)} • ${formatTime(o.createdAtMs)}</span>
+                        </div>
+                        <div class="text-xs space-y-1.5">
+                            <p class="text-black"><span class="font-extrabold text-[#009684]">Alınacak:</span> ${escapeHtml(o.pickupAddress)}</p>
+                            <p class="text-black"><span class="font-extrabold">Teslim:</span> ${escapeHtml(o.dropoffAddress)}</p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E2E8F0]">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="text-[11px] font-extrabold bg-[#E6F8F5] text-[#009684] px-2.5 py-1 rounded-[8px]">${escapeHtml(zone)} • ${escapeHtml(price)}</span>
+                                <span class="text-[11px] font-bold bg-black text-white px-2.5 py-1 rounded-[8px]">${escapeHtml(o.paymentMethod)}</span>
+                            </div>
+                            <button type="button" onclick="openTrackingView('${o.id}')"
+                                class="text-xs font-extrabold text-[#009684] hover:text-black transition">
+                                Takibi Gör →
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 7. ANINDA BAŞLATMA (0ms) & ARKA PLAN SENKRONİZASYON
+        // ==========================================
+        if (currentCustomer && currentCustomer.phone) {
+            loginCustomer(currentCustomer);
+        }
+        initFirebaseBackground();
+    </script>
+</body>
+</html>
